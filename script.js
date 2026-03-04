@@ -17,7 +17,7 @@ function saveData() {
         return;
     }
 
-    if (age <= 18) {
+    if (parseInt(age) <= 18) {
         alert("Age must be above 18!");
         return;
     }
@@ -38,15 +38,21 @@ function saveData() {
 
     } else {
 
-        for (var i = 0; i < students.length; i++) {
-            if (students[i].email === editEmail) {
-                students[i] = { name, age, course, gender, email };
-            }
+    for (var i = 0; i < students.length; i++) {
+
+        if (students[i].email === editEmail) {
+
+            students[i].name = name;
+            students[i].age = age;
+            students[i].course = course;
+            students[i].gender = gender;
+            students[i].email = email;
+
+            break;
         }
-
-        editEmail = null;
     }
-
+         editEmail = null;
+}
     localStorage.setItem("students", JSON.stringify(students));
 
     clearForm();
@@ -81,8 +87,8 @@ function displayStudents() {
         row.insertCell(4).innerHTML = students[i].email;
 
         row.insertCell(5).innerHTML =
-            "<button onclick='editStudent(\"" + students[i].email + "\")' id='adds'>Edit</button> " +
-            "<button onclick='deleteStudent(\"" + students[i].email + "\")' id='add'>Delete</button>";
+            "<button type='button' onclick='editStudent(\"" + students[i].email + "\")' id='adds'>Edit</button> " +
+            "<button type='button' onclick='deleteStudent(\"" + students[i].email + "\")' id='add'>Delete</button>";
     }
 }
 
@@ -121,6 +127,7 @@ function editStudent(email) {
             }
 
             editEmail = email;
+            break;
         }
     }
 }
@@ -166,4 +173,5 @@ function clearForm() {
     for (var i = 0; i < genders.length; i++) {
         genders[i].checked = false;
     }
+
 }
