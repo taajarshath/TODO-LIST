@@ -113,7 +113,7 @@ No backend or database required.
 
 ## 👨‍💻 Author
 
-Your Name  : ## M Taaj Arshath
-Your GitHub Profile Link  : https://github.com/taajarshath
+- Your Name  :  M Taaj Arshath
+- Your GitHub Profile Link  : https://github.com/taajarshath
 
 ---
